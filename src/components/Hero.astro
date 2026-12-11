@@ -1,0 +1,36 @@
+---
+import Poster from "@/components/Poster.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { SITE, SOCIAL_LINKS } from "@/lib/site";
+---
+
+<section id="top" class="flex flex-col gap-12 md:flex-row md:items-end md:gap-14" aria-labelledby="hero-name">
+  <div class="flex min-w-0 flex-col gap-7 md:flex-[999_1_520px]">
+    <p class="label">Full-stack developer — Indonesia</p>
+    <h1 id="hero-name" class="font-display text-[clamp(4rem,14vw,7rem)] leading-[0.92] font-semibold tracking-[-0.03em]">
+      Kevin<br />Janada
+    </h1>
+    <p class="text-[22px] leading-snug">{SITE.tagline}</p>
+    <ul class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" aria-label="Find me online">
+      {
+        SOCIAL_LINKS.map((l) => {
+          const isEmail = l.href.startsWith("mailto:");
+          return (
+            <li class={isEmail ? "col-span-2" : undefined}>
+              <a
+                href={l.href}
+                rel={isEmail ? undefined : "noopener"}
+                class={buttonVariants({ variant: isEmail ? "solid" : "default", className: "w-full sm:w-auto" })}
+              >
+                {l.label} {isEmail ? "→" : "↗"}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+  <div class="w-full md:max-w-[400px] md:flex-[1_1_340px]">
+    <Poster variant="hero" color="clay" caption="S O F T W A R E  ·  2 0 2 6" label="Abstract poster: a tennis ball over court lines" />
+  </div>
+</section>

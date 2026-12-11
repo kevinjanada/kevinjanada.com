@@ -1,0 +1,31 @@
+---
+import Poster from "@/components/Poster.astro";
+import type { PosterColor, PosterVariant } from "@/lib/poster-svg";
+
+interface Props {
+  slug: string;
+  index: number;
+  total: number;
+  title: string;
+  summary: string;
+  stack: string[];
+  poster: Exclude<PosterVariant, "hero">;
+  color: PosterColor;
+  caption: string;
+}
+
+const { slug, index, total, title, summary, stack, poster, color, caption } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<a href={`/work/${slug}/`} class="group flex flex-col gap-4">
+  <div class="transition-transform duration-200 group-hover:-translate-y-1">
+    <Poster variant={poster} color={color} caption={caption} label={`${title} poster`} />
+  </div>
+  <div class="flex flex-col gap-1.5">
+    <p class="label text-muted">{pad(index)} / {pad(total)}</p>
+    <h3 class="font-display text-2xl font-medium group-hover:underline underline-offset-4 decoration-[1.5px]">{title}</h3>
+    <p class="text-[15px] leading-normal text-muted">{summary}</p>
+    <p class="mt-1 text-[11px] tracking-[0.2em] uppercase text-muted">{stack.slice(0, 3).join(" · ")}</p>
+  </div>
+</a>
