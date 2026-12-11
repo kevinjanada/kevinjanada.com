@@ -140,7 +140,7 @@ if [[ $DRY_RUN -eq 0 && -z "$DOKPLOY_APP_ID" ]]; then
 fi
 
 # zip and npm are only needed to build; --zip deploys an existing archive (CI does this).
-deps=(curl unzip python3)
+deps=(curl python3)
 [[ -n "$ZIP_INPUT" ]] || deps+=(zip pnpm)
 for dep in "${deps[@]}"; do
   command -v "$dep" >/dev/null 2>&1 || die "missing dependency: $dep"
@@ -192,7 +192,7 @@ elif mode == "latest":
         print("\t")
     else:
         latest = max(value, key=lambda item: item.get("createdAt") or "")
-        print(latest.get("deploymentId") or latest.get("id") or "", latest.get("status") or "", sep="\t")
+        print(latest.get("deploymentId") or latest.get("id") or "", latest.get("status") or "", latest.get("createdAt") or "", sep="\t")
 PY
 }
 
@@ -292,19 +292,19 @@ else
 
   if [[ $SKIP_CHECK -eq 0 ]]; then
     printf 'Type-checking (astro check) and testing (vitest)...\n'
-    pnpm -s astro check >/dev/null
+    pnpm -s astro check > "$TMP_DIR/check.log" 2>&1 || { cat "$TMP_DIR/check.log" >&2; die "astro check failed"; }
     pnpm -s vitest run --reporter=dot
   else
     printf 'warning: checks skipped\n' >&2
   fi
 
   # Unique per build; written into every page as <meta name="build"> and used for the live check.
-  BUILD_ID="$(git rev-parse --short HEAD 2>/dev/null || printf 'nogit')-$(date +%Y%m%d%H%M%S)"
+  BUILD_ID="$(git describe --always --dirty 2>/dev/null || printf 'nogit')-$(date +%Y%m%d%H%M%S)"
   export PUBLIC_BUILD_ID="$BUILD_ID"
 
   printf 'Building (astro build)...\n'
   rm -rf dist
-  pnpm -s build >/dev/null
+  pnpm -s build > "$TMP_DIR/build.log" 2>&1 || { cat "$TMP_DIR/build.log" >&2; die "build failed"; }
   [[ -f "dist/index.html" ]] || die "build finished but dist/index.html is missing"
   grep -qF -- "$BUILD_ID" dist/index.html || die "build id missing from dist/index.html"
 
@@ -313,7 +313,7 @@ else
 
   STAGE="$TMP_DIR/stage"
   mkdir -p "$STAGE"
-  cp deploy/Dockerfile deploy/nginx.conf "$STAGE/"
+  cp deploy/Dockerfile deploy/nginx.conf deploy/security-headers.conf "$STAGE/"
   cp -R dist "$STAGE/site"
 
   ZIP="$TMP_DIR/site.zip"
@@ -339,7 +339,7 @@ try:
 except (OSError, zipfile.BadZipFile) as error:
     sys.exit(f"invalid zip: {error}")
 
-missing = [n for n in ("Dockerfile", "nginx.conf", "site/index.html") if n not in names]
+missing = [n for n in ("Dockerfile", "nginx.conf", "security-headers.conf", "site/index.html") if n not in names]
 if missing:
     sys.exit("zip is missing: " + ", ".join(missing))
 PY
@@ -420,6 +420,8 @@ fi
 
 # ---------------------------------------------------------------- upload
 
+# Two minutes of slack for clock skew between this machine and the Dokploy server.
+UPLOAD_STARTED="$(python3 -c 'import datetime as d; print((d.datetime.now(d.timezone.utc) - d.timedelta(minutes=2)).strftime("%Y-%m-%dT%H:%M:%S"))')"
 printf 'Uploading...\n'
 set +e
 http_code="$(
@@ -429,7 +431,7 @@ http_code="$(
     -w '%{http_code}' \
     -F "applicationId=$DOKPLOY_APP_ID" \
     -F "zip=@$ZIP;type=application/zip" \
-    -F "dropBuildPath=$BUILD_PATH" \
+    --form-string "dropBuildPath=$BUILD_PATH" \
     "$DOKPLOY_URL$DOKPLOY_DROP_PATH"
 )"
 curl_rc=$?
@@ -476,9 +478,11 @@ while [[ $SECONDS -lt $deadline ]]; do
   )" && [[ "$http_code" == "200" ]]; then
     latest="$(dokploy_json latest "$DEPS_JSON")" || latest=$'	'
 
-    IFS=$'\t' read -r deployment_id deployment_status <<< "$latest"
+    IFS=$'\t' read -r deployment_id deployment_status deployment_created <<< "$latest"
 
-    if [[ -n "$deployment_id" && "$deployment_id" != "$PREVIOUS_DEPLOYMENT_ID" ]]; then
+    # A deployment counts only if it is new: not the one seen before upload, and not
+    # created before the upload started (covers a failed preflight listing).
+    if [[ -n "$deployment_id" && "$deployment_id" != "$PREVIOUS_DEPLOYMENT_ID" && ! "${deployment_created:0:19}" < "$UPLOAD_STARTED" ]]; then
       if [[ "$deployment_status" != "$last_status" ]]; then
         printf '\n  %s' "$deployment_status"
         last_status="$deployment_status"
@@ -552,12 +556,14 @@ Live check: 200 OK, serving this build (%s).
 ' "$LIVE_MARKER"
   elif [[ "$live_code" == "200" ]]; then
     printf '
-warning: live site is 200 but still serves an older build (cache?)
+error: live site is 200 but still serves an older build (cache?)
 ' >&2
+    exit 1
   else
     printf '
-warning: live check inconclusive (last HTTP %s)
+error: live check failed (last HTTP %s); is HTTPS valid?
 ' "${live_code:-000}" >&2
+    exit 1
   fi
 else
   printf 'No build ID or title found in the archive; skipping the live check.

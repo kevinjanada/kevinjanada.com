@@ -12,3 +12,9 @@ test("publishedPosts keeps drafts when asked (dev preview)", () => {
   const out = publishedPosts([post("a", "2026-06-10"), post("d", "2026-07-01", true)], true);
   expect(out.map((p) => p.id)).toEqual(["d", "a"]);
 });
+
+test("formatDate uses Jakarta time, not UTC", async () => {
+  const { formatDate } = await import("../src/lib/posts");
+  expect(formatDate(new Date("2026-06-22T06:48:43+07:00"))).toBe("2026.06.22");
+  expect(formatDate(new Date("2026-06-10T14:22:03+07:00"))).toBe("2026.06.10");
+});

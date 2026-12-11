@@ -11,8 +11,6 @@ year: 2026
 role: Solo — full stack
 ---
 
-<!-- draft: Kevin to edit -->
-
 Big ERP software is too large, too costly or too slow to set up for a small coffee roaster or a family shop. merp is a mini ERP built for them: just the parts a small business uses every day.
 
 ## What it does

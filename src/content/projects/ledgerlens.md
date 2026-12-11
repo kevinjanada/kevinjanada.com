@@ -11,8 +11,6 @@ year: 2026
 role: Solo — design and build
 ---
 
-<!-- draft: Kevin to edit -->
-
 Type a wallet address or an ENS name and LedgerLens shows its native balances on Ethereum, Base, Optimism and Arbitrum, plus its latest transactions. I built it to show how I handle the hard parts of a data-heavy frontend: slow networks, partial failures and big numbers.
 
 ## What it does

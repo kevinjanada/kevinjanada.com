@@ -11,8 +11,6 @@ year: 2026
 role: Solo — hardware, vision and web app
 ---
 
-<!-- draft: Kevin to edit -->
-
 I play a lot of tennis, and close line calls cause most of the arguments on court. Tennis Line Caller is my attempt at affordable electronic line calling, the kind of system pro tournaments use, built from small cameras and open-source computer vision.
 
 ## What it does
