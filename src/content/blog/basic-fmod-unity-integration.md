@@ -1,8 +1,9 @@
-+++
-date = '2026-06-10T14:22:03+07:00'
-draft = false
-title = 'Basic Fmod Unity Integration'
-+++
+---
+title: "Basic Fmod Unity Integration"
+date: 2026-06-10T14:22:03+07:00
+summary: "What FMOD is, and a step-by-step walkthrough of adding FMOD music and sound events to a Unity game."
+draft: false
+---
 
 In this post i talk about what FMod is and how to use it for Unity game development projects.
 
@@ -31,7 +32,7 @@ Instead of Bricks, we will be breaking birds with a tennis ball.
 
 If you want to follow along, you can clone the repository here: https://github.com/kevinjanada/bird-breaker
 
-{{< figure src="/images/bird-breaker-menu.png" caption="Bird Breaker Menu" >}}
+![Bird Breaker Menu](./images/bird-breaker-menu.png "Bird Breaker Menu")
 
 ### Events
 
@@ -42,11 +43,11 @@ To quickly create events in FMod studio, with the events tab active, right click
 Since this is a 2D game, we won't need 3D features yet. Here, select 2D timeline instead of 2D action because we will be making edits to the sounds.
 If you just need to play the sound with minimal edits, you can use the 2D action instead.
 
-{{< figure src="/images/fmod-event-2d-timeline-menu.png" caption="FMod event 2D timeline Menu" >}}
+![FMod event 2D timeline Menu](./images/fmod-event-2d-timeline-menu.png "FMod event 2D timeline Menu")
 
 Right Click on the New Event and select rename, or double click to rename the event. Create 3 events and name them `game-menu-bgm`, `game-bgm`, `game-over-bgm`.
 
-{{< figure src="/images/fmod-3-events.png" caption="FMod event 2D timeline View" >}}
+![FMod event 2D timeline View](./images/fmod-3-events.png "FMod event 2D timeline View")
 
 Now we need to prepare the sound files to associate to these events.
 
@@ -55,25 +56,25 @@ Now we need to prepare the sound files to associate to these events.
 Here are the sounds and music we'll be using:
 
 - bird-breaker-game-menu-bgm.wav
-{{< audio src="/audio/bird-breaker/bird-breaker-game-menu-bgm.wav" >}}
+<audio controls preload="none" src="/audio/bird-breaker/bird-breaker-game-menu-bgm.wav"></audio>
 
 - bird-breaker-game-bgm.wav
-{{< audio src="/audio/bird-breaker/bird-breaker-game-bgm.wav" >}}
+<audio controls preload="none" src="/audio/bird-breaker/bird-breaker-game-bgm.wav"></audio>
 
 - bird-breaker-gameover-bgm.wav
-{{< audio src="/audio/bird-breaker/bird-breaker-gameover-bgm.wav" >}}
+<audio controls preload="none" src="/audio/bird-breaker/bird-breaker-gameover-bgm.wav"></audio>
 
 And some bird sounds i recorded using my phone. They don't sound quite loud enough, but we will fix that using FMod Studio.
 
 - birds.wav
-{{< audio src="/audio/bird-breaker/birds.wav" >}}
+<audio controls preload="none" src="/audio/bird-breaker/birds.wav"></audio>
 
 - birds-2.wav
-{{< audio src="/audio/bird-breaker/birds-2.wav" >}}
+<audio controls preload="none" src="/audio/bird-breaker/birds-2.wav"></audio>
 
 To import the sound files, click on the Assets Tab, and just drag and drop the files there.
 
-{{< figure src="/images/fmod-drag-assets.png" caption="FMod Assets" >}}
+![FMod Assets](./images/fmod-drag-assets.png "FMod Assets")
 
 
 ### Assigning Sounds to Events
@@ -84,7 +85,7 @@ Then click on the Assets tab and drag and drop `bird-breaker-game-menu-bgm.wav` 
 Drag and drop `birds.wav` as well, we'll add some birds background sounds mixed with the bgm.
 Make sure that each sound files are in separate tracks. Your screen should be something like this.
 
-{{< figure src="/images/fmod-game-menu-bgm-assign-assets.png" caption="FMod event timeline with 2 audio tracks" >}}
+![FMod event timeline with 2 audio tracks](./images/fmod-game-menu-bgm-assign-assets.png "FMod event timeline with 2 audio tracks")
 
 I want the bird sounds to repeat itself throughout the BGM, so i will cutout the silent parts and duplicate it across the track to match the BGM track length.
 To cutout the silent parts you just hover your mouse over the bird clip's right side, click and drag to the left. Then right click on the shortened clip, to copy.
@@ -93,15 +94,15 @@ And right click on an empty area on the timeline and select paste, to place a co
 I'll also increase the gain to make it sound a bit louder. Use the gain knob to tweak the volume up. Click and drag the volume knob to increase or decrease the gain level.
 In this case, i'll increase the volume up to 4.00 db.
 
-{{< figure src="/images/fmod-game-menu-bgm-mix.png" caption="FMod game menu mix" >}}
+![FMod game menu mix](./images/fmod-game-menu-bgm-mix.png "FMod game menu mix")
 
 We also need this sound to be looping, so to do this right click on the black bar above the tracks and select "Add Loop Region".
 
-{{< figure src="/images/add-loop-region.png" caption="FMod add loop region" >}}
+![FMod add loop region](./images/add-loop-region.png "FMod add loop region")
 
 Then drag and adjust the loop region to cover your entire tracks.
 
-{{< figure src="/images/game-menu-bgm-with-loop-region.png" caption="FMod game menu bgm with loop region" >}}
+![FMod game menu bgm with loop region](./images/game-menu-bgm-with-loop-region.png "FMod game menu bgm with loop region")
 
 Try clicking the play button, the music should play in a loop indefinitely.
 
@@ -114,11 +115,11 @@ This helps with saving memory space by not load sounds currently unused in the g
 
 Let's assign our game-menu-bgm event to a bank. Let's call this bank `bgm`.
 
-{{< figure src="/images/create-new-bank.png" caption="FMod create new bank" >}}
+![FMod create new bank](./images/create-new-bank.png "FMod create new bank")
 
 You should see the `game-menu-bgm` event under your newly create `bgm` bank.
 
-{{< figure src="/images/game-menu-bgm-in-bank.png" caption="FMod create new bank" >}}
+![FMod create new bank](./images/game-menu-bgm-in-bank.png "FMod create new bank")
 
 Now we need to build our event bank so that Unity can read them. You can have specific build settings for different platforms, but we're not going to talk about that now.
 
@@ -127,11 +128,11 @@ We save time by not manually copy and paste them.
 
 Open the `preferences` menu under `FMOD Studio -> preferences` on the menu bar for mac. For windows it should be under `edit -> preferences`. Go to the `Build` tab and set `Built banks output directory` to your unity project path, and create an `FMOD` directory so the files are neatly organized.
 
-{{< figure src="/images/fmod-preferences-build-path.png" caption="FMod preferences build path" >}}
+![FMod preferences build path](./images/fmod-preferences-build-path.png "FMod preferences build path")
 
 And finally build the banks by click `file -> build`
 
-{{< figure src="/images/fmod-build.png" caption="FMod build" >}}
+![FMod build](./images/fmod-build.png "FMod build")
 
 If you did this, then well done! You created a complete sound bank ready to use for your Unity project. Let's Integrate it to the Unity project.
 
@@ -145,25 +146,25 @@ Download the Unity Verified version. As of now the Unity Verified version is 2.0
 Once downloaded, go to Unity Editor and import the package through the `Asset -> Import Package -> Custom Package` menu and select the downloaded fmodstudio unitypackage.
 The file name should be something like fmodstudio20313.unitypackage. Maybe a bit different for you depending on the version you downloaded.
 
-{{< figure src="/images/unity-import-custom-package.png" caption="Unity import custom package" >}}
+![Unity import custom package](./images/unity-import-custom-package.png "Unity import custom package")
 
 Once you selected the right package, unity will show you a window with the package contents to be imported.
 
-{{< figure src="/images/unity-import-fmod-unitypackage.png" caption="Unity import fmod package" >}}
+![Unity import fmod package](./images/unity-import-fmod-unitypackage.png "Unity import fmod package")
 
 Click on import and you'll see an FMOD wizard window popup. Just click Start on the welcome screen. And click next until you're at the linking section.
 Here you want to click on Single Platform Build, and select the `FMOD/Desktop` build directory. This is the generated build by FMod studio.
 
-{{< figure src="/images/unity-fmod-link-build.png" caption="Unity import fmod package" >}}
+![Unity import fmod package](./images/unity-fmod-link-build.png "Unity import fmod package")
 
 If you successfully pointed to the correct path, the wizard should detect your build files and it should show a green check mark.
 
-{{< figure src="/images/unity-fmod-link-build-success.png" caption="Unity import fmod package" >}}
+![Unity import fmod package](./images/unity-fmod-link-build-success.png "Unity import fmod package")
 
 On the next steps, just follow the recommendations given by the wizard. You should see green check marks when everything is setup correctly.
 Now you can just click close to exit the wizard.
 
-{{< figure src="/images/unity-fmod-wizard-success.png" caption="Unity fmod wizard success" >}}
+![Unity fmod wizard success](./images/unity-fmod-wizard-success.png "Unity fmod wizard success")
 
 ### Playing Events Unity
 
@@ -172,20 +173,20 @@ We are finally at the fun part where we can finally hear our music inside our ga
 To make Unity play our music in the scene, activate the `MainMenu` scene first and create an empty `GameObject` on the hierarchy window.
 I'm naming it `BGM`.
 
-{{< figure src="/images/unity-create-bgm-gameobject.png" caption="Unity create BGM gameobject" >}}
+![Unity create BGM gameobject](./images/unity-create-bgm-gameobject.png "Unity create BGM gameobject")
 
 Once you done that, go to the Inspector section and add the `FMOD Studio Event Emitter` component.
 
-{{< figure src="/images/unity-add-fmod-studio-event-emitter-component.png" caption="Unity add fmod studio event emitter component" >}}
+![Unity add fmod studio event emitter component](./images/unity-add-fmod-studio-event-emitter-component.png "Unity add fmod studio event emitter component")
 
 You can click on the folder icon to browse your FMOD events.
 
-{{< figure src="/images/unity-fmod-events-browser.png" caption="Unity FMOD events browser" >}}
+![Unity FMOD events browser](./images/unity-fmod-events-browser.png "Unity FMOD events browser")
 
 Drag and drop the `game-menu-bgm` event to the Event input. For `Event Play Trigger` select `Object Start`, and for `Event Stop Trigger` select `Object Destroy`.
 The setup should look like this.
 
-{{< figure src="/images/unity-fmod-event-emitter-setup.png" caption="Unity FMOD event emitter setup" >}}
+![Unity FMOD event emitter setup](./images/unity-fmod-event-emitter-setup.png "Unity FMOD event emitter setup")
 
 Now play the game, and you should hear the music bgm in your game.
 

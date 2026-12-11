@@ -1,8 +1,9 @@
-+++
-date = '2026-06-22T06:48:43+07:00'
-draft = false
-title = 'WAV - Digital Sound Representation'
-+++
+---
+title: "WAV - Digital Sound Representation"
+date: 2026-06-22T06:48:43+07:00
+summary: "How the WAV format stores sound, and a small C++ program that writes a tone to a WAV file and plays it back."
+draft: false
+---
 
 As part of my learning on audio programming, i wanted to know how audio is represented digitally at the lowest level i can possibly understand. We all know that everything digital is eventually turns into 1s and 0s, but those 1s and 0s has to be organized into some kind of format. Otherwise audio players wouldn't know what to do with it.
 
