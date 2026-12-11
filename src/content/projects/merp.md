@@ -4,7 +4,7 @@ summary: A mini ERP for small businesses — stock, products, orders and a Whats
 order: 3
 poster: blocks
 color: mustard
-caption: S T O C K
+caption: E R P
 stack: [FastAPI, PostgreSQL, SQLAlchemy, Celery + Redis, Next.js, Baileys (WhatsApp)]
 repo: https://github.com/kevinjanada/merp
 year: 2026

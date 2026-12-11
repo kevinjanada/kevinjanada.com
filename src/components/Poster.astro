@@ -1,0 +1,15 @@
+---
+import { posterSvg, type PosterColor, type PosterVariant } from "@/lib/poster-svg";
+
+interface Props {
+  variant: PosterVariant;
+  color: PosterColor;
+  caption: string;
+  label: string;
+  class?: string;
+}
+
+const { variant, color, caption, label, class: className } = Astro.props;
+---
+
+<div class:list={["poster", className]} set:html={posterSvg({ variant, color, caption, label })} />
