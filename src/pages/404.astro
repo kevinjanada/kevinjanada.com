@@ -1,0 +1,22 @@
+---
+import Base from "@/layouts/Base.astro";
+import Poster from "@/components/Poster.astro";
+import { buttonVariants } from "@/components/ui/button";
+---
+
+<Base title="Page not found" description="This page doesn't exist.">
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-12 px-5 pt-12 md:flex-row md:items-end md:px-10 md:pt-20">
+    <div class="flex flex-col gap-6 md:flex-1">
+      <p class="label text-muted">404 — Not found</p>
+      <h1 class="font-display text-[clamp(5rem,20vw,10rem)] leading-[0.9] font-semibold tracking-[-0.04em]">Out.</h1>
+      <p class="max-w-[440px] text-lg">That ball landed past the line: the page you're looking for doesn't exist or has moved.</p>
+      <div class="flex flex-wrap gap-2">
+        <a href="/" class={buttonVariants({ variant: "solid" })}>Back to home</a>
+        <a href="/blog/" class={buttonVariants()}>Read the blog</a>
+      </div>
+    </div>
+    <div class="w-full max-w-[320px]">
+      <Poster variant="court" color="court" caption="O U T" label="Tennis court poster with the ball on the line" />
+    </div>
+  </div>
+</Base>
