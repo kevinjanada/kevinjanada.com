@@ -1,0 +1,39 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Poster from "@/components/Poster.astro";
+import { COLORS, type PosterColor, type PosterVariant } from "@/lib/poster-svg";
+
+interface Props {
+  title: string;
+  hero?: ImageMetadata;
+  poster: Exclude<PosterVariant, "hero">;
+  color: PosterColor;
+  caption: string;
+}
+
+const { title, hero, poster, color, caption } = Astro.props;
+---
+
+{
+  hero ? (
+    <Image
+      src={hero}
+      alt={`${title} screenshot`}
+      widths={[640, 1280, 1920]}
+      sizes="(min-width: 1200px) 1120px, 100vw"
+      class="h-auto w-full border-[1.5px] border-ink"
+      loading="eager"
+    />
+  ) : (
+    <div class="flex justify-center md:py-6" style={`background:${COLORS[color]}`}>
+      <Poster
+        variant={poster}
+        color={color}
+        caption={caption}
+        label={`${title} poster`}
+        class="aspect-[3/4] w-full md:h-[472px] md:w-auto"
+      />
+    </div>
+  )
+}

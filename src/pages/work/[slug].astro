@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import Poster from "@/components/Poster.astro";
+import ProjectHero from "@/components/ProjectHero.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { nextProject, sortProjects } from "@/lib/projects";
+
+export async function getStaticPaths() {
+  const projects = sortProjects(await getCollection("projects"));
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, index: i + 1, total: projects.length, next: nextProject(projects, i) },
+  }));
+}
+
+const { project, index, total, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const pad = (n: number) => String(n).padStart(2, "0");
+const tag = data.caption.replaceAll(" ", "");
+---
+
+<Base title={data.title} description={data.summary} ogImage={`/og/${project.id}.png`}>
+  <article class="mx-auto flex max-w-[1200px] flex-col gap-12 px-5 pt-10 md:gap-16 md:px-10 md:pt-16">
+    <header class="flex flex-col gap-5 md:gap-6">
+      <a href="/#work" class="label inline-flex min-h-11 w-fit items-center hover:underline underline-offset-4">← All work</a>
+      <p class="label text-muted">{pad(index)} / {pad(total)} — {tag}</p>
+      <h1 class="font-display text-[clamp(3.25rem,9vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.03em]">{data.title}</h1>
+      <p class="max-w-[720px] text-lg leading-snug md:text-[22px]">{data.summary}</p>
+      <div class="flex flex-col gap-2 sm:flex-row">
+        <a href={data.repo} rel="noopener" class={buttonVariants({ size: "lg" })}>View on GitHub ↗</a>
+        {data.live && <a href={data.live} rel="noopener" class={buttonVariants({ variant: "solid", size: "lg" })}>Live ↗</a>}
+      </div>
+    </header>
+
+    <ProjectHero title={data.title} hero={data.hero} poster={data.poster} color={data.color} caption={data.caption} />
+
+    <div class="flex flex-col gap-12 md:grid md:grid-cols-[1fr_320px] md:items-start md:gap-16">
+      <aside class="md:order-2" aria-labelledby="stack-heading">
+        <h2 id="stack-heading" class="rule label pt-4">Stack</h2>
+        <ul class="mt-2">
+          {data.stack.map((s) => <li class="label border-b border-ink py-2.5">{s}</li>)}
+        </ul>
+        <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-4">
+          {
+            data.role && (
+              <div>
+                <dt class="label text-muted">Role</dt>
+                <dd class="mt-1.5 text-[15px]">{data.role}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt class="label text-muted">Year</dt>
+            <dd class="mt-1.5 text-[15px]">{data.year}</dd>
+          </div>
+        </dl>
+      </aside>
+      <section class="md:order-1" aria-labelledby="about-heading">
+        <h2 id="about-heading" class="rule label pt-4">About the project</h2>
+        <div class="post mt-6 max-w-[680px]">
+          <Content />
+        </div>
+      </section>
+    </div>
+
+    <a href={`/work/${next.id}/`} class="group rule flex items-center justify-between gap-6 pt-6">
+      <div>
+        <p class="label text-muted">Next project →</p>
+        <p class="mt-2 font-display text-[28px] font-medium group-hover:underline underline-offset-4 decoration-[1.5px] md:text-[40px]">{next.data.title}</p>
+      </div>
+      <div class="w-[84px] shrink-0 md:w-[120px]" aria-hidden="true">
+        <Poster variant={next.data.poster} color={next.data.color} caption={next.data.caption} label="" />
+      </div>
+    </a>
+  </article>
+</Base>
