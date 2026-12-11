@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/Base.astro";
+import { formatDate, publishedPosts } from "@/lib/posts";
+
+const posts = publishedPosts(await getCollection("blog"));
+---
+
+<Base title="Blog" description="Writing by Kevin Janada on software, audio programming and the things I build.">
+  <div class="mx-auto max-w-[1200px] px-5 pt-12 md:px-10 md:pt-20">
+    <h1 class="font-display text-[clamp(3rem,10vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.03em]">Writing</h1>
+    <div class="rule label mt-12 flex justify-between pt-4">
+      <span>Posts</span><span aria-hidden="true">{String(posts.length).padStart(2, "0")}</span>
+    </div>
+    <ul>
+      {
+        posts.map((p) => (
+          <li class="border-b-[1.5px] border-ink">
+            <a href={`/blog/${p.id}/`} class="group grid gap-2 py-6 md:grid-cols-[160px_1fr] md:gap-8">
+              <time datetime={p.data.date.toISOString()} class="label pt-1 text-muted">
+                {formatDate(p.data.date)}
+              </time>
+              <div>
+                <h2 class="font-display text-2xl font-medium group-hover:underline underline-offset-4 decoration-[1.5px] md:text-3xl">{p.data.title}</h2>
+                <p class="mt-2 max-w-[680px] text-muted">{p.data.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
