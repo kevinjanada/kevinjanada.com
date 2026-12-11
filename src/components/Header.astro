@@ -1,0 +1,26 @@
+---
+const links = [
+  { label: "Work", href: "/#work" },
+  { label: "About", href: "/#top" },
+  { label: "Blog", href: "/blog/" },
+];
+---
+
+<header class="mx-auto flex max-w-[1200px] items-center justify-between px-5 pt-5 md:px-10 md:pt-8">
+  <a href="/" class="inline-flex min-h-11 items-center font-display text-xl font-bold tracking-tight" aria-label="Kevin Janada, home">
+    KJ
+  </a>
+  <nav aria-label="Main">
+    <ul class="flex gap-5 md:gap-8">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="label inline-flex min-h-11 items-center hover:underline underline-offset-4">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
