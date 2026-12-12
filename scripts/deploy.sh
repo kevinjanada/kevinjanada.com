@@ -17,7 +17,7 @@
 #
 # Environment (defaults in parentheses):
 #   DOKPLOY_API_KEY        required for real deploys
-#   DOKPLOY_URL            (https://your-dokploy-dashboard.example)
+#   DOKPLOY_URL            required: the Dokploy dashboard address
 #   DOKPLOY_APP_ID         required for real deploys (the kevinjanada.com app)
 #   DOKPLOY_DROP_PATH      (/api/application.dropDeployment)
 #   PUBLIC_URL             (https://kevinjanada.com)
@@ -62,7 +62,7 @@ Options:
 
 Environment (defaults in parentheses):
   DOKPLOY_API_KEY      required for real deploys
-  DOKPLOY_URL          (https://your-dokploy-dashboard.example)
+  DOKPLOY_URL          required: the Dokploy dashboard address
   DOKPLOY_APP_ID       required for real deploys (the kevinjanada.com app)
   DOKPLOY_DROP_PATH    (/api/application.dropDeployment)
   PUBLIC_URL           (https://kevinjanada.com)
@@ -124,7 +124,7 @@ if [[ -n "$_SHELL_API_KEY" ]]; then
   DOKPLOY_API_KEY="$_SHELL_API_KEY"
 fi
 
-DOKPLOY_URL="${DOKPLOY_URL:-https://your-dokploy-dashboard.example}"
+DOKPLOY_URL="${DOKPLOY_URL:-}"
 DOKPLOY_APP_ID="${DOKPLOY_APP_ID:-}"
 DOKPLOY_DROP_PATH="${DOKPLOY_DROP_PATH:-/api/application.dropDeployment}"
 PUBLIC_URL="${PUBLIC_URL:-https://kevinjanada.com}"
@@ -134,6 +134,9 @@ PUBLIC_URL="${PUBLIC_URL%/}"
 
 if [[ $DRY_RUN -eq 0 && -z "${DOKPLOY_API_KEY:-}" ]]; then
   die "DOKPLOY_API_KEY is not set. Create an API key in Dokploy, then add it to $ENV_FILE"
+fi
+if [[ -z "$DOKPLOY_URL" && ( $DRY_RUN -eq 0 || -n "${DOKPLOY_API_KEY:-}" || -n "$ZIP_INPUT" ) ]]; then
+  die "DOKPLOY_URL is not set. Add the Dokploy dashboard address to $ENV_FILE"
 fi
 if [[ $DRY_RUN -eq 0 && -z "$DOKPLOY_APP_ID" ]]; then
   die "DOKPLOY_APP_ID is not set. Add the Dokploy application id to $ENV_FILE"

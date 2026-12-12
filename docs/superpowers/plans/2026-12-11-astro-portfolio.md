@@ -186,7 +186,7 @@ test("tagline copy is exact", () => expect(SITE.tagline).toBe("💻 Software, �
 
 ### Task 10: Lighthouse, Dokploy deploy, handoff
 
-Deploy target changed by Kevin (2026-12-11): Dokploy on Hetzner (`https://your-dokploy-dashboard.example`), not the T430. Build locally; upload with Dokploy's **Drop** provider, the same way `~/projects/cerdaslabs.id/scripts/deploy.sh` ships cerdaslabs.id.
+Deploy target changed by Kevin (2026-12-11): Dokploy on Hetzner, not the T430. Build locally; upload with Dokploy's **Drop** provider, the same way `~/projects/cerdaslabs.id/scripts/deploy.sh` ships cerdaslabs.id.
 
 **Files:**
 - Create: `scripts/deploy.sh` (adapted from `~/projects/cerdaslabs.id/scripts/deploy.sh`), `deploy/Dockerfile`, `deploy/nginx.conf`, `README.md`
@@ -194,7 +194,7 @@ Deploy target changed by Kevin (2026-12-11): Dokploy on Hetzner (`https://your-d
 - Modify: `.gitignore` (`.env.deploy`)
 
 **Interfaces:**
-- `scripts/deploy.sh [--dry-run] [--yes] [--no-wait] [--keep] [--zip FILE]`, env `DOKPLOY_API_KEY` (from `.env.deploy`, mode 600), `DOKPLOY_URL` (default `https://your-dokploy-dashboard.example`), `DOKPLOY_APP_ID` (the app created in Step 3), `PUBLIC_URL` (`https://kevinjanada.com`).
+- `scripts/deploy.sh [--dry-run] [--yes] [--no-wait] [--keep] [--zip FILE]`, env `DOKPLOY_API_KEY` (from `.env.deploy`, mode 600), `DOKPLOY_URL` (required, from `.env.deploy`), `DOKPLOY_APP_ID` (the app created in Step 3), `PUBLIC_URL` (`https://kevinjanada.com`).
 - Zip layout: `Dockerfile`, `nginx.conf`, `site/` (= `dist/`). Dokploy build type `dockerfile`: `FROM nginx:alpine`, copy `site/` to `/usr/share/nginx/html`, copy `nginx.conf`. Own nginx config (instead of Dokploy's `static` type) so Astro's `/404.html` is served with status 404 (`error_page 404 /404.html`), `/_astro/*` gets `Cache-Control: public, max-age=31536000, immutable`, HTML gets `no-cache`, gzip on.
 
 - [ ] **Step 1:** Lighthouse via Chrome devtools MCP (`lighthouse_audit`) against `pnpm preview` for `/` and `/work/tennis-line-caller/`, mobile. Expected: performance ≥ 95, accessibility ≥ 95. Fix and recommit until met.

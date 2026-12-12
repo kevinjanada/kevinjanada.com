@@ -82,14 +82,20 @@ deploy/security-…  ─┘                            │
    - Domains: `kevinjanada.com` and `www.kevinjanada.com`, HTTPS on, certificate **Let's Encrypt**, container port `80`
 2. **DNS (Cloudflare).** `A` records for `kevinjanada.com` and `www` pointing at the Dokploy server, **DNS only** (grey cloud).
    Create the DNS records *before* adding the domains in Dokploy (see Troubleshooting).
-3. **API key.** In Dokploy: Settings → Profile → API/CLI → Generate API key. Then create `.env.deploy` in the repo root (gitignored):
+3. **Deploy settings.** In Dokploy: Settings → Profile → API/CLI → Generate API key. Then create `.env.deploy` in the repo root (gitignored, never committed):
 
    ```bash
-   printf 'DOKPLOY_API_KEY=%s\nDOKPLOY_APP_ID=%s\n' 'YOUR_KEY' 'YOUR_APP_ID' > .env.deploy
+   cat > .env.deploy <<'ENV'
+   DOKPLOY_URL=https://your-dokploy-dashboard.example
+   DOKPLOY_API_KEY=your-key
+   DOKPLOY_APP_ID=your-app-id
+   ENV
    chmod 600 .env.deploy
    ```
 
-   The app id is in the Dokploy URL of the application, or from the API. On Kevin's machine this file instead sources the key from `~/projects/cerdaslabs.id/.env.deploy`, since both sites share one Dokploy instance.
+   `DOKPLOY_URL` is the Dokploy dashboard address; it is kept out of the repo on purpose.
+
+   The app id is in the Dokploy URL of the application, or from the API.
 
 ### Deploying a change
 
@@ -105,7 +111,7 @@ What `scripts/deploy.sh` does, in order. Any failing step stops the deploy befor
 
 | Step | Command | Stops the deploy when… |
 | --- | --- | --- |
-| 1. Preflight | `GET /api/application.one` | the API key or app id is wrong |
+| 1. Preflight | `GET /api/application.one` | `DOKPLOY_URL`, the API key or the app id is missing or wrong |
 | 2. Install | `pnpm install --frozen-lockfile` | the lockfile is out of date |
 | 3. Type check | `pnpm astro check` | there is a type error |
 | 4. Tests | `pnpm vitest run` | a test fails |
@@ -159,5 +165,6 @@ Old Hugo URLs keep working: `/posts/<slug>/` redirects to `/blog/<slug>/`, and `
 
 - **"live check failed".** The upload and deployment worked but the site did not serve the new build. Usually HTTPS (see above), or a cache in front of the site.
 - **"authentication failed (HTTP 401)".** The API key in `.env.deploy` is wrong or was revoked.
+- **"DOKPLOY_URL is not set".** Add the dashboard address to `.env.deploy`.
 - **The build or type check fails.** The script prints the full error output. Reproduce locally with `pnpm astro check` or `pnpm build`.
 - **`check:dist` reports problems.** Each line names the page and the broken link. Fix the link or add the missing file under `public/` or next to the Markdown file.
