@@ -51,8 +51,8 @@ importers:
         specifier: ^1.90.0
         version: 1.90.0(@types/react@19.3.3)(react@19.3.1)
       now-playing-widget:
-        specifier: ^0.1.0
-        version: 0.1.0(react@19.3.1)
+        specifier: ^0.1.1
+        version: 0.1.1(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -2282,8 +2282,8 @@ packages:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
     engines: {node: '>=0.10.0'}
 
-  now-playing-widget@0.1.0:
-    resolution: {integrity: sha512-9c0lkFzswXoz5UUzF0wiA20DrH3uC1oOaXzlC4y73m/oUEQXfz5Kk9vGiOTeA/sD6A7Ta0nBR5Jm3FcBItPbXA==}
+  now-playing-widget@0.1.1:
+    resolution: {integrity: sha512-0vvE0CYD2gsApprv3vyQuqexuJ/AlnmcIF9wTAHipnn744UEq9+OPRVpVYX/eqm7PsvlfSfJ/piQAjjdcGU9LA==}
     engines: {node: '>=20'}
     peerDependencies:
       react: ^18 || ^19
@@ -5749,7 +5749,7 @@ snapshots:
 
   normalize-path@3.0.0: {}
 
-  now-playing-widget@0.1.0(react@19.3.1):
+  now-playing-widget@0.1.1(react@19.3.1):
     optionalDependencies:
       react: 19.3.1
 
