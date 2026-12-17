@@ -5,6 +5,8 @@ export const SITE = {
   description:
     "Kevin Janada is a full-stack developer building web apps with React, Next.js and TypeScript. Open to remote work.",
   email: "kevin.janada@gmail.com",
+  /** ListenBrainz account shown in the "now playing" widget. */
+  listenbrainz: "kvnj93",
 } as const;
 
 export type SocialLink = {

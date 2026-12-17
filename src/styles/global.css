@@ -104,3 +104,26 @@
   .post table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .post th, .post td { border-bottom: 1px solid var(--color-ink); padding: 0.5em; text-align: left; }
 }
+
+/* "Now playing" widget (now-playing-widget), in the site's poster style. */
+now-playing {
+  --np-bg: var(--color-paper);
+  --np-bg-alt: var(--color-paper-dark);
+  --np-fg: var(--color-ink);
+  --np-muted: var(--color-muted);
+  --np-accent: var(--color-clay);
+  --np-border: var(--color-ink);
+  --np-border-width: 1.5px;
+  --np-radius: 0;
+  --np-shadow: 4px 4px 0 var(--color-ink);
+  --np-font: var(--font-body);
+  --np-font-display: var(--font-display);
+  --np-z: 40;
+}
+
+/* The mobile bar is pinned to the bottom; keep the footer clear of it. */
+@media (max-width: 767.98px) {
+  html.has-now-playing body {
+    padding-bottom: 64px;
+  }
+}

@@ -1,0 +1,22 @@
+---
+import { SITE } from "@/lib/site";
+---
+
+<!-- What I'm listening to, from ListenBrainz. Hidden until there's a track. -->
+<now-playing
+  username={SITE.listenbrainz}
+  source="listenbrainz"
+  variant="card"
+  mobile-variant="bar"
+></now-playing>
+
+<script>
+  import "now-playing-widget";
+
+  // The mobile bar is pinned to the bottom of the screen: reserve room for it
+  // only while the widget is actually showing a track.
+  document.querySelector("now-playing")?.addEventListener("change", (e) => {
+    const track = (e as CustomEvent<unknown>).detail;
+    document.documentElement.classList.toggle("has-now-playing", track != null);
+  });
+</script>
